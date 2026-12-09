@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>&#20170;&#12289;&#20309;&#21839;&#30446;&#65311;</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ef;--fg:#1d1b18;--mu:#6d675d;--card:#fff;--ac:#c2410c;--ok:#15803d;--ng:#b91c1c;--bd:#e0dbd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16140f;--fg:#f1ece0;--mu:#9a9385;--card:#221f18;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;--bd:#38342a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16140f;--fg:#f1ece0;--mu:#9a9385;--card:#221f18;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;--bd:#38342a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mu);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 18px}
+.q{font-size:26px;font-weight:700;text-align:center;margin:18px 0 22px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;font-size:22px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);text-align:center;min-width:0}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--ac);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--mu);border:1px solid var(--bd);font-weight:400;font-size:13px;padding:6px 12px}
+.res{margin-top:16px;text-align:center;font-size:18px;font-weight:700}
+.res small{display:block;font-weight:400;font-size:13px;color:var(--mu);margin-top:4px}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--mu);min-height:30px}
+.cards{margin-top:16px;font-size:13px;color:var(--mu);border-top:1px dashed var(--bd);padding-top:10px}
+details{margin-top:18px;font-size:13px;color:var(--mu)}
+summary{cursor:pointer}
+ul{padding-left:18px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>&#20170;&#12289;&#20309;&#21839;&#30446;&#65311;</h1>
+<p class="sub">&#38291;&#36949;&#12360;&#12427;&#12414;&#12391;&#32154;&#12365;&#12414;&#12377;&#65288;&#32066;&#12431;&#12426;&#12399;&#12354;&#12426;&#12414;&#12379;&#12435;&#65289;&#12290;&#21839;&#38988;&#30058;&#21495;&#12399;&#34920;&#31034;&#12373;&#12428;&#12394;&#12356;&#12398;&#12391;&#33258;&#20998;&#12391;&#25968;&#12360;&#12390;&#12367;&#12384;&#12373;&#12356;&#12290;</p>
+<div class="card" id="card"></div>
+<div id="logbox" style="margin-top:14px"></div>
+<div id="resetbox" style="margin-top:14px"></div>
+<details>
+<summary>&#12523;&#12540;&#12523;</summary>
+<ul>
+<li>&#31572;&#12360;&#12399;&#12300;&#21839;&#38988;&#30058;&#21495;&#12301;&#12391;&#20837;&#21147;&#12375;&#12414;&#12377;&#12290;0&#21839;&#30446;&#12420;&#12510;&#12452;&#12490;&#12473;&#21839;&#30446;&#12418;&#23384;&#22312;&#12377;&#12427;&#12398;&#12391;&#12289;&#36000;&#12398;&#25968;&#12418;&#31572;&#12360;&#12395;&#12394;&#12426;&#12414;&#12377;&#65288;&#20363;&#65306;1&#21839;&#30446;&#12391;&#12300;3&#21839;&#21069;&#12301;&#12399; -2&#65289;&#12290;&#31526;&#21495;&#12399;&#35299;&#31572;&#27396;&#24038;&#12398;&#65291;/&#8722;&#12508;&#12479;&#12531;&#12391;&#20999;&#12426;&#26367;&#12360;&#12414;&#12377;&#12290;</li>
+<li>&#38291;&#36949;&#12360;&#12427;&#12392;&#12289;&#12381;&#12398;&#21839;&#38988;&#12363;&#12425;&#65288;&#26032;&#12375;&#12356;&#21839;&#38988;&#12391;&#65289;&#12420;&#12426;&#30452;&#12379;&#12414;&#12377;&#12290;&#12381;&#12428;&#20197;&#21069;&#12398;&#21839;&#38988;&#12392;&#27491;&#35299;&#12399;&#20445;&#25345;&#12373;&#12428;&#12414;&#12377;&#12290;</li>
+<li>10&#21839;&#12372;&#12392;&#12395;&#12300;&#29305;&#27530;&#12459;&#12540;&#12489;&#12301;&#12364;1&#26522;&#22679;&#12360;&#12414;&#12377;&#65288;&#21839;&#38988;&#25968;&#12395;&#12399;&#25968;&#12360;&#12414;&#12379;&#12435;&#65289;&#12290;&#20197;&#38477;&#12378;&#12387;&#12392;&#20840;&#21839;&#12395;&#36969;&#29992;&#12373;&#12428;&#12289;&#31572;&#12360;&#12398;&#36275;&#12375;&#24341;&#12365;&#12539;&#25968;&#23383;&#12398;&#32622;&#12365;&#25563;&#12360;&#12539;&#21839;&#38988;&#25991;&#12398;&#25968;&#23383;&#12395;&#12424;&#12427;&#22266;&#23450;&#22238;&#31572;&#12394;&#12393;&#12364;&#12354;&#12426;&#12414;&#12377;&#12290;&#35079;&#25968;&#12354;&#12428;&#12400;&#29554;&#24471;&#38918;&#12395;&#36969;&#29992;&#12375;&#12414;&#12377;&#12290;&#12459;&#12540;&#12489;&#12399;&#29554;&#24471;&#26178;&#12395;&#19968;&#24230;&#12384;&#12369;&#34920;&#31034;&#12373;&#12428;&#12289;&#12354;&#12392;&#12399;&#12525;&#12464;&#12391;&#12375;&#12363;&#30906;&#35469;&#12391;&#12365;&#12414;&#12379;&#12435;&#65288;&#26263;&#35352;&#12375;&#12390;&#12367;&#12384;&#12373;&#12356;&#65289;&#12290;</li>
+<li>&#12300;n&#21839;&#30446;&#12398;m&#21839;&#27425;&#12399;&#65295;&#21069;&#12399;&#12289;&#20309;&#21839;&#30446;&#65311;&#12301;&#12399; n&#177;m&#65288;&#36000;&#12398;&#25968;&#12418;&#21487;&#65289;&#12290;</li>
+<li>&#12392;&#12365;&#12393;&#12365;&#21839;&#38988;&#12398;&#26411;&#23614;&#12395;&#12300;&#12383;&#12384;&#12375;&#20170;&#12399;m&#21839;&#30446;&#12301;&#12364;&#20184;&#12365;&#12414;&#12377;&#12290;&#12381;&#12398;&#22580;&#21512;&#12399;&#20170;&#65309;m &#12392;&#12375;&#12390;&#35336;&#31639;&#12375;&#12414;&#12377;&#65288;m &#12399; 1&#12316;5&#65289;&#12290;&#36942;&#21435;&#12398;&#27491;&#35299;&#12434;&#21442;&#29031;&#12377;&#12427;&#21839;&#38988;&#12391;&#12399;&#12289;&#23455;&#38555;&#12395;&#20986;&#38988;&#28168;&#12415;&#12398;&#21839;&#38988;&#12384;&#12369;&#12364;&#23550;&#35937;&#12391;&#12377;&#12290;</li>
+<li>&#38283;&#22987;&#21069;&#12395;&#12300;&#25313;&#24373;&#12301;&#12434;&#36984;&#12409;&#12414;&#12377;&#12290;&#12300;&#29305;&#27530;&#12459;&#12540;&#12489;&#12301;&#12399;1&#12539;3&#12539;5&#26522;&#12398;&#12393;&#12428;&#12363;&#12434;&#26368;&#21021;&#12363;&#12425;&#25345;&#12387;&#12390;&#22987;&#12414;&#12426;&#12289;&#12300;&#20302;&#35352;&#25014;&#12514;&#12540;&#12489;&#12301;&#12399;&#12300;n&#21839;&#30446;&#12398;&#31572;&#12360;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12392;&#12300;n&#21839;&#30446;&#12364;&#31572;&#12360;&#12394;&#12398;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12434;&#20986;&#38988;&#12375;&#12414;&#12379;&#12435;&#12290;</li>
+<li>n &#12399;&#21508;&#25152;&#12391; 1&#12316;5 &#12363;&#12425;&#12521;&#12531;&#12480;&#12512;&#12395;&#27770;&#12414;&#12426;&#12414;&#12377;&#12290;</li>
+<li>&#31572;&#12360;&#12364;&#23384;&#22312;&#12375;&#12394;&#12356;&#65288;n&#21839;&#30446;&#12364;&#26410;&#23450;&#12289;&#35442;&#24403;&#12377;&#12427;&#36942;&#21435;&#12398;&#21839;&#38988;&#12364;&#12394;&#12356;&#12289;&#12394;&#12393;&#65289;&#22580;&#21512;&#12398;&#27491;&#35299;&#12399;&#12300;&#20170;&#12289;&#20309;&#21839;&#30446;&#12363;&#12301;&#12391;&#12377;&#12290;</li>
+<li>&#12300;n&#21839;&#30446;&#12399;&#20309;&#21839;&#20808;&#65311;&#12301;&#12399; n&#8722;&#20170;&#12289;&#12300;n&#21839;&#30446;&#12399;&#20309;&#21839;&#21069;&#65311;&#12301;&#12399; &#20170;&#8722;n &#12391;&#12377;&#65288;&#36000;&#12398;&#25968;&#12418;&#21487;&#65289;&#12290;</li>
+<li>&#12300;n&#21839;&#30446;&#12398;&#31572;&#12360;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12399;&#12289;n&#21839;&#30446;&#12364;&#12377;&#12391;&#12395;&#36942;&#12366;&#12390;&#12356;&#12427;&#65288;&#20170;&#12424;&#12426;&#21069;&#65289;&#12392;&#12365;&#12384;&#12369;&#12289;&#12381;&#12398;&#27491;&#35299;&#12434;&#12381;&#12398;&#12414;&#12414;&#31572;&#12360;&#12414;&#12377;&#12290;&#20170;&#20197;&#38477;&#12398;&#21839;&#38988;&#12399;&#26410;&#23450;&#12394;&#12398;&#12391;&#31572;&#12360;&#12394;&#12375;&#12290;</li>
+<li>&#12300;n&#21839;&#30446;&#12364;&#31572;&#12360;&#12394;&#12398;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12399;&#12289;&#12377;&#12391;&#12395;&#36942;&#12366;&#12383;&#21839;&#38988;&#12398;&#12358;&#12385;&#12289;&#27491;&#35299;&#12364; n &#12395;&#12394;&#12427;&#12418;&#12398;&#12290;&#35079;&#25968;&#12354;&#12428;&#12400;&#12393;&#12428;&#12434;&#31572;&#12360;&#12390;&#12418;&#27491;&#35299;&#12391;&#12377;&#12290;&#12394;&#12369;&#12428;&#12400;&#31572;&#12360;&#12394;&#12375;&#12290;</li>
+<li>&#12300;n&#21839;&#21069;&#12398;&#31572;&#12360;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12399;&#12289;n&#21839;&#21069;&#12398;&#21839;&#38988;&#12398;&#27491;&#35299;&#12290;&#12381;&#12398;&#21839;&#38988;&#12364;&#23384;&#22312;&#12375;&#12394;&#12356;&#65288;0&#21839;&#30446;&#20197;&#21069;&#65289;&#12394;&#12425;&#31572;&#12360;&#12394;&#12375;&#12290;</li>
+<li>&#12300;n&#12364;&#31572;&#12360;&#12394;&#12398;&#12399;&#20309;&#21839;&#30446;&#65311;&#12301;&#12399;&#12289;&#36942;&#21435;&#12395;&#27491;&#35299;&#12364; n &#12384;&#12387;&#12383;&#21839;&#38988;&#12398;&#30058;&#21495;&#65288;&#35079;&#25968;&#12354;&#12428;&#12400;&#12393;&#12428;&#12391;&#12418;&#21487;&#65289;&#12290;</li>
+</ul>
+</details>
+</main>
+<script>
+const r=()=>1+Math.floor(Math.random()*5);
+let extCard=0,extLow=false,qs=[],ans=[],ACC=[],FB=[],TR=[],CARDS=[],CHEAT=new Set(),rs=0,ATT=[],i=0,neg=false,show=false,answered=false,miss=0,logS=0;
+const pickT=()=>{let t;do{t=Math.floor(Math.random()*13)}while(extLow&&(t===6||t===7));return t};
+const mk=k=>({k,t:pickT(),a:r(),b:r(),d:Math.random()<.5,m:Math.random()<.2?r():0});
+const text=q=>{const{t,a,b}=q;return["\u4eca\u3001\u4f55\u554f\u76ee\uff1f",`${a}\u554f\u6b21\u3001\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u524d\u3001\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u6b21\u306e${b}\u554f\u524d\u3001\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u76ee\u306f\u4f55\u554f\u5148\uff1f`,`${a}\u554f\u76ee\u306f\u4f55\u554f\u524d\uff1f`,`${a}\u554f\u76ee\u306e\u7b54\u3048\u306f\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u76ee\u304c\u7b54\u3048\u306a\u306e\u306f\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u524d\u306e\u7b54\u3048\u306f\u4f55\u554f\u76ee\uff1f`,`${a}\u304c\u7b54\u3048\u306a\u306e\u306f\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u76ee\u306e${b}\u554f${q.d?"\u6b21":"\u524d"}\u306f\u3001\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u76ee\u306f\u4f55\u554f\u76ee\uff1f`,`${a}\u554f\u6b21\u306e${b}\u554f\u524d\u3002\u4eca\u3001\u4f55\u554f\u76ee\uff1f`][t]+(q.m?`\u305f\u3060\u3057\u4eca\u306f${q.m}\u554f\u76ee`:"")};
+function past(q){return ACC.slice(0,Math.min(q.m||q.k,q.k)-1).map((v,j)=>j+1).filter(j=>ACC[j-1].includes(q.a))}
+function accOf(q){const{t,a,b}=q;const k=q.m||q.k;
+ if(t===0)return{a:[k]};
+ if(t===1)return{a:[k+a]};
+ if(t===2)return{a:[k-a]};
+ if(t===3)return{a:[k+a-b]};
+ if(t===4)return{a:[a-k]};
+ if(t===5)return{a:[k-a]};
+ if(t===10)return{a:[q.d?a+b:a-b]};
+ if(t===11)return{a:[a]};
+ if(t===12)return{a:[k]};
+ if(t===6)return a<k&&a<q.k?{a:ACC[a-1]}:{a:[k],fb:1};
+ if(t===8){const j=k-a;return j>=1&&j<q.k?{a:ACC[j-1]}:{a:[k],fb:1}}
+ const f=past(q);return f.length?{a:f}:{a:[k],fb:1}}
+function explain(q){return (q.m?`[\u4eee\u5b9a: \u4eca=${q.m}] `:"")+explain0(q)}
+function explain0(q){const{t,a,b}=q;const k=q.m||q.k;
+ if(t===0)return `\u4eca=${k}`;
+ if(t===1)return `${k}+${a}=${k+a}`;
+ if(t===2)return `${k}-${a}=${k-a}`;
+ if(t===3)return `${k}+${a}-${b}=${k+a-b}`;
+ if(t===4)return `${a}-${k}=${a-k}`;
+ if(t===5)return `${k}-${a}=${k-a}`;
+ if(t===10)return `${a}${q.d?"+":"-"}${b}=${q.d?a+b:a-b}`;
+ if(t===11)return `${a}\u554f\u76ee\u306f${a}\u554f\u76ee`;
+ if(t===12)return `\u524d\u534a\u306f\u7121\u95a2\u4fc2\u3002\u4eca=${k}`;
+ if(t===6)return a<k&&a<q.k?`\u7b2c${a}\u554f\u306e\u6b63\u89e3=${ACC[a-1].join("/")}`:`${a}\u554f\u76ee\u306f\u672a\u5b9a(\u4eca=${k})\u2192\u4eca(${k})`;
+ if(t===8){const j=k-a;return j>=1&&j<q.k?`${a}\u554f\u524d=\u7b2c${j}\u554f\u306e\u6b63\u89e3=${ACC[j-1].join("/")}`:`${a}\u554f\u524d=\u7b2c${j}\u554f\u306f\u51fa\u984c\u306a\u3057\u2192\u4eca(${k})`}
+ const f=past(q);return f.length?`\u904e\u53bb\u3067\u6b63\u89e3\u306b${a}\u3092\u542b\u3080\u554f\u984c: \u7b2c${f.join(",")}\u554f \u2192 \u3069\u308c\u3067\u3082\u53ef`:`\u904e\u53bb\u306b\u6b63\u89e3=${a}\u306e\u554f\u984c\u306a\u3057\u2192\u4eca(${k})`}
+const rdig=(v,c)=>{const r=Number(String(Math.abs(v)).split("").map(ch=>ch===String(c.d)?String(c.e):ch).join(""))*(v<0?-1:1);return r===0?0:r};
+function cardText(c){
+ if(c.t==="add")return c.n>0?`\u7b54\u3048\u306b\u5e38\u306b${c.n}\u3092\u8db3\u3057\u3066\u7b54\u3048\u3088`:`\u7b54\u3048\u304b\u3089\u5e38\u306b${-c.n}\u3092\u5f15\u3044\u3066\u7b54\u3048\u3088`;
+ if(c.t==="repl"){const x=c.d===2?1:2;return `\u7b54\u3048\u306b${c.d}\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u3001${c.e}\u306b\u5909\u3048\u3066\u7b54\u3048\u3088\uff08\u4f8b\uff1a${c.d}\u2192${c.e}\u306e\u5834\u5408\u3001${c.d}${x}\u2192${c.e}${x}\uff09`}
+ if(c.t==="qn"){const cond=c.mode==="mul"?`\u4eca\u306e\u554f\u984c\u756a\u53f7\u304c${c.x}\u306e\u500d\u6570\u306a\u3089`:`\u4eca\u306e\u554f\u984c\u756a\u53f7\u306b${c.x}\u304c\u542b\u307e\u308c\u308b\u306a\u3089`;const eff=c.eff==="set"?`${c.m}\u3068\u7b54\u3048\u3088`:(c.n>0?`\u7b54\u3048\u306b${c.n}\u3092\u8db3\u3057\u3066\u7b54\u3048\u3088`:`\u7b54\u3048\u304b\u3089${-c.n}\u3092\u5f15\u3044\u3066\u7b54\u3048\u3088`);return `${cond}\u3001${eff}`}
+ return `\u554f\u984c\u6587\u306b${c.d}\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u3001${c.e}\u3068\u7b54\u3048\u3088`}
+function mkCard(after){const t=["add","repl","qrepl","qn"][Math.floor(Math.random()*4)];
+ if(t==="add")return{after,t,n:r()*(Math.random()<.5?1:-1)};
+ if(t==="qn")return{after,t,mode:Math.random()<.5?"mul":"has",x:4+Math.floor(Math.random()*4),eff:Math.random()<.5?"add":"set",n:r()*(Math.random()<.5?1:-1),m:1+Math.floor(Math.random()*9)};
+ const d=t==="repl"?1+Math.floor(Math.random()*9):r();let e;do{e=Math.floor(Math.random()*10)}while(e===d);
+ return{after,t,d,e}}
+function applyOne(v,c,q){if(c.t==="add")return v+c.n;if(c.t==="repl")return rdig(v,c);if(c.t==="qn"){const hit=c.mode==="mul"?q.k%c.x===0:String(q.k).includes(String(c.x));return hit?(c.eff==="set"?c.m:v+c.n):v}return text(q).includes(String(c.d))?c.e:v}
+function applyCards(q,list){const out=[];list.forEach(v=>{let x=v;CARDS.forEach(c=>{x=applyOne(x,c,q)});if(!out.includes(x))out.push(x)});return out}
+function traceOf(q,v){if(!CARDS.length)return"";let x=v,s=String(v);CARDS.forEach(c=>{x=applyOne(x,c,q);s+=` \u2192 ${x}`});return ` \uff0f\u30ab\u30fc\u30c9\u9069\u7528: ${s}`}
+function push(){const q=mk(qs.length+1);qs.push(q);const x=accOf(q);const fin=applyCards(q,x.a);ACC.push(fin);FB.push(!!x.fb);ans.push(fin[0]);TR.push(traceOf(q,x.a[0]))}
+function go(){i++;push();render();renderLog()}
+function next(){const q=qs[i];if(q.k%10===0){const c=mkCard(q.k);CARDS.push(c);showCard(c)}else go()}
+function showCard(c,cont){const cs=[].concat(c);document.getElementById("card").innerHTML=`<div class="bar"><span>\u7279\u6b8a\u30ab\u30fc\u30c9\u7372\u5f97</span></div><div class="q" style="flex-direction:column;font-size:20px;gap:8px"><span style="font-size:34px">\u25c6</span><span style="font-size:${cs.length>1?16:20}px;text-align:center">${cs.map(cardText).join("<br>")}</span></div><div style="text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">\u554f\u984c\u6570\u306b\u306f\u6570\u3048\u307e\u305b\u3093\u3002\u4ee5\u964d\u305a\u3063\u3068\u9069\u7528\u3055\u308c\u307e\u3059\u3002\u3053\u306e\u5f8c\u306f\u753b\u9762\u306b\u51fa\u307e\u305b\u3093\uff08\u30ed\u30b0\u3067\u306e\u307f\u78ba\u8a8d\u3067\u304d\u307e\u3059\uff09\u3002</div><div class="row"><button style="flex:1" onclick="${cont||"go()"}">\u7d9a\u3051\u308b</button></div>`}
+function cardsHtml(){return CARDS.length?`<div class="cards">${CARDS.map(c=>`<div>\u25c6 ${cardText(c)}</div>`).join("")}</div>`:""}
+function renderReset(){const el=document.getElementById("resetbox");el.innerHTML=rs?`<div style="font-size:14px;margin-bottom:8px">\u6700\u521d\u304b\u3089\u3084\u308a\u76f4\u3057\u307e\u3059\u304b\uff1f\uff08\u30ab\u30fc\u30c9\u3082\u5168\u90e8\u30ea\u30bb\u30c3\u30c8\u3055\u308c\u307e\u3059\uff09</div><div class="row"><button onclick="setup()">\u306f\u3044</button><button class="ghost" onclick="rs=0;renderReset()">\u3084\u3081\u308b</button></div>`:`<button class="ghost" onclick="rs=1;renderReset()">\u6700\u521d\u304b\u3089\u3084\u308a\u76f4\u3059</button>`}
+function extText(){const a=[];if(extCard)a.push("\u62e1\u5f35\uff1a\u7279\u6b8a"+extCard);if(extLow)a.push("\u62e1\u5f35\uff1a\u4f4e\u8a18\u61b6");return a.join("\u3000")}
+const qHtml=q=>text(q).replace(/\u305f\u3060\u3057\u4eca\u306f(\d+)\u554f\u76ee/,'<br><span style="white-space:nowrap">\u305f\u3060\u3057\u4eca\u306f$1\u554f\u76ee</span>');
+function setup(){rs=0;logS=0;const c=document.getElementById("card");
+ const btn=(on,t,d,f)=>`<button class="ghost" style="text-align:left;font-size:15px;padding:12px;color:var(--fg)" onclick="${f}">${on?"\u2611":"\u2610"} ${t}<br><span style="font-size:12px;color:var(--mu)">${d}</span></button>`;
+ c.innerHTML=`<div class="bar"><span>\u62e1\u5f35</span></div><div style="display:flex;flex-direction:column;gap:10px;margin:14px 0 20px"><div style="border:1px solid var(--bd);border-radius:10px;padding:12px"><div style="font-size:15px">\u7279\u6b8a\u30ab\u30fc\u30c9\u3092\u5f15\u3044\u3066\u59cb\u3081\u308b</div><div style="font-size:12px;color:var(--mu);margin:2px 0 10px">\u6700\u521d\u304b\u3089\u7279\u6b8a\u30ab\u30fc\u30c9\u3092\u6301\u3063\u305f\u72b6\u614b\u3067\u59cb\u3081\u307e\u3059</div><div class="row">${[0,1,3,5].map(n=>`<button class="ghost" style="flex:1;${extCard===n?"background:var(--ac);color:#fff;border-color:var(--ac)":""}" onclick="extCard=${n};setup()">${n?n+"\u679a":"\u306a\u3057"}</button>`).join("")}</div></div>${btn(extLow,"\u4f4e\u8a18\u61b6\u30e2\u30fc\u30c9","\u300cn\u554f\u76ee\u306e\u7b54\u3048\u306f\u4f55\u554f\u76ee\uff1f\u300d\u3068\u300cn\u554f\u76ee\u304c\u7b54\u3048\u306a\u306e\u306f\u4f55\u554f\u76ee\uff1f\u300d\u3092\u51fa\u984c\u3057\u307e\u305b\u3093","extLow=!extLow;setup()")}</div><div class="row"><button style="flex:1" onclick="start()">\u30b9\u30bf\u30fc\u30c8</button></div>`;
+ document.getElementById("logbox").innerHTML="";document.getElementById("resetbox").innerHTML=""}
+function start(){qs=[];ans=[];ACC=[];FB=[];TR=[];CARDS=[];CHEAT=new Set();rs=0;logS=0;ATT=[];i=0;miss=0;const c0=[];for(let n=0;n<extCard;n++)c0.push(mkCard(0));c0.forEach(c=>CARDS.push(c));push();if(c0.length)showCard(c0,"render()");else render();renderLog();renderReset()}
+function retry(){CHEAT.delete(i+1);qs.length=i;ans.length=i;ACC.length=i;FB.length=i;TR.length=i;push();render();renderLog()}
+function render(){
+ const c=document.getElementById("card");answered=false;neg=false;
+ c.innerHTML=`<div class="bar"><span id="bl">${show?`\u7b2c${i+1}\u554f`:"\uff1f\u554f\u76ee"}\u3000\u30df\u30b9 ${miss}\u56de${CHEAT.has(qs[i].k)?"\u3000\u7b54\u3048\u8868\u793a\u6e08":""}</span><button class="ghost" onclick="show=!show;render()">\u756a\u53f7\uff1a${show?"ON":"OFF"}</button></div>
+ ${extText()?`<div style="font-size:12px;color:var(--mu);text-align:center">${extText()}</div>`:""}<div class="q"><div>${qHtml(qs[i])}</div></div>
+ <div class="row"><button id="sg" class="ghost" style="font-size:22px;padding:6px 16px" onclick="neg=!neg;this.textContent=neg?'\u2212':'\uff0b'">\uff0b</button><input id="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="\u554f\u984c\u756a\u53f7"><button id="go" onclick="check()">\u56de\u7b54</button></div><div id="res"></div>`;
+ const inp=document.getElementById("inp");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+function check(){
+ const inp=document.getElementById("inp"),raw=inp.value.normalize("NFKC").replace(/[^0-9]/g,"");if(raw===""||answered)return;const v=(neg?"-":"")+raw;
+ answered=true;const q=qs[i],good=ACC[i].includes(Number(v));
+ ATT.push({k:q.k,text:text(q),user:Number(v),ans:ACC[i].join("/"),good,tr:TR[i],ch:CHEAT.has(q.k)});
+ if(!good)miss++;
+ inp.disabled=true;document.getElementById("sg").disabled=true;document.getElementById("go").style.display="none";
+ const note=(FB[i]?"\uff08\u7b54\u3048\u306a\u3057 \u2192 \u4eca\u306e\u756a\u53f7\uff09":"")+TR[i];
+ document.getElementById("res").innerHTML=`<div class="res ${good?"ok":"ng"}">${good?"\u6b63\u89e3":"\u4e0d\u6b63\u89e3"}${good?"":`<small>\u6b63\u89e3\u306f ${ACC[i].length>1?ACC[i].join(" / ")+" \u306e\u3069\u308c\u3067\u3082":ans[i]}${note}\uff0f\u4eca\u306f\u7b2c${q.k}\u554f</small>`}</div>
+ <div class="row" style="margin-top:14px">${good?`<button style="flex:1" onclick="next()">\u6b21\u3078</button>`:`<button style="flex:1" onclick="retry()">\u7b2c${q.k}\u554f\u304b\u3089\u3084\u308a\u76f4\u3059</button><button class="ghost" onclick="setup()">\u6700\u521d\u304b\u3089</button>`}</div>`;
+ if(logS===2)renderLog()}
+function logText(){let s=(extText()||"\u62e1\u5f35\uff1a\u306a\u3057")+"\n\u203b\u30ed\u30b0\u3092\u958b\u3044\u305f\u30e9\u30a6\u30f3\u30c9\u306f\u300c\u7b54\u3048\u8868\u793a\u6e08\u300d\u3068\u3057\u3066\u8a18\u9332\u3055\u308c\u307e\u3059\n\u7b54\u3048\u8868\u793a\u6e08\u30e9\u30a6\u30f3\u30c9: "+([...CHEAT].sort((x,y)=>x-y).join(", ")||"\u306a\u3057")+"\n\n\u25a0\u7279\u6b8a\u30ab\u30fc\u30c9\u8a18\u9332\uff08\u9069\u7528\u4e2d\u30fb\u7372\u5f97\u9806\uff09\n";CARDS.forEach(c=>{s+=`${c.after}\u554f\u76ee\u306e\u5f8c: ${cardText(c)}\n`});if(!CARDS.length)s+="(\u307e\u3060\u306a\u3057)\n";s+="\n\u25a0\u3053\u3053\u307e\u3067\u306b\u51fa\u305f\u554f\u984c\u3068\u6b63\u89e3\uff08\u672a\u51fa\u984c\u306e\u554f\u984c\u306f\u672a\u78ba\u5b9a\uff09\n";
+ qs.forEach((q,x)=>{s+=`\u7b2c${q.k}\u554f ${text(q)} \u2192 ${ACC[x].join("/")}  (${explain(q)})${TR[x]}${CHEAT.has(q.k)?"  \u26a0\u7b54\u3048\u8868\u793a\u6e08":""}\n`});
+ s+="\n\u25a0\u56de\u7b54\u5c65\u6b74\uff08\u8a66\u884c\u9806\uff09\n";ATT.forEach(l=>{s+=`\u7b2c${l.k}\u554f ${l.text} \u56de\u7b54=${l.user} \u6b63\u89e3=${l.ans} ${l.good?"\u25cb":"\u00d7"}${l.tr}${l.ch?"  \u26a0\u7b54\u3048\u8868\u793a\u6e08":""}\n`});
+ if(!ATT.length)s+="(\u307e\u3060\u306a\u3057)\n";return s}
+function renderLog(){const el=document.getElementById("logbox");
+ if(logS===0)el.innerHTML=`<button class="ghost" onclick="logS=1;renderLog()">\u30ed\u30b0</button>`;
+ else if(logS===1)el.innerHTML=`<div style="font-size:14px;margin-bottom:8px">\u30ed\u30b0\u3092\u898b\u307e\u3059\u304b\uff1f\uff08\u73fe\u5728\u306e\u554f\u984c\u306e\u6b63\u89e3\u304c\u8868\u793a\u3055\u308c\u3001\u3053\u306e\u30e9\u30a6\u30f3\u30c9\u306f\u300c\u7b54\u3048\u8868\u793a\u6e08\u300d\u3068\u3057\u3066\u8a18\u9332\u3055\u308c\u307e\u3059\uff09</div><div class="row"><button onclick="logS=2;renderLog()">\u898b\u308b</button><button class="ghost" onclick="logS=0;renderLog()">\u3084\u3081\u308b</button></div>`;
+ else{CHEAT.add(qs[i].k);const e=document.getElementById("bl");if(e&&!e.textContent.includes("\u7b54\u3048\u8868\u793a\u6e08"))e.textContent+="\u3000\u7b54\u3048\u8868\u793a\u6e08";el.innerHTML=`<textarea readonly style="width:100%;height:240px;font:12px/1.5 ui-monospace,monospace;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:10px"></textarea><div class="row" style="margin-top:8px"><button class="ghost" onclick="logS=0;renderLog()">\u9589\u3058\u308b</button></div>`;el.querySelector("textarea").value=logText()}}
+setup();
+</script>
+</body>
+</html>
