@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今、何問目？</title>
+<meta name="claude:search" content="問題番号そのものを答えさせる自己言及クイズ。「今、何問目？」「n問次の何問目？」「n問目の答えは何問目？」など8種類が間違えるまで無限に続き、ランダムに出る。今何問目かを自分で数えながら解くパズル風ゲーム。">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ef;--fg:#1d1b18;--mu:#6d675d;--card:#fff;--ac:#c2410c;--ok:#15803d;--ng:#b91c1c;--bd:#e0dbd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16140f;--fg:#f1ece0;--mu:#9a9385;--card:#221f18;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;--bd:#38342a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16140f;--fg:#f1ece0;--mu:#9a9385;--card:#221f18;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;--bd:#38342a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mu);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 18px}
+.q{font-size:26px;font-weight:700;text-align:center;margin:18px 0 22px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;font-size:22px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);text-align:center;min-width:0}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--ac);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--mu);border:1px solid var(--bd);font-weight:400;font-size:13px;padding:6px 12px}
+.res{margin-top:16px;text-align:center;font-size:18px;font-weight:700}
+.res small{display:block;font-weight:400;font-size:13px;color:var(--mu);margin-top:4px}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--mu);min-height:30px}
+.cards{margin-top:16px;font-size:13px;color:var(--mu);border-top:1px dashed var(--bd);padding-top:10px}
+details{margin-top:18px;font-size:13px;color:var(--mu)}
+summary{cursor:pointer}
+ul{padding-left:18px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>今、何問目？</h1>
+<p class="sub">間違えるまで続きます（終わりはありません）。問題番号は表示されないので自分で数えてください。</p>
+<div class="card" id="card"></div>
+<div id="logbox" style="margin-top:14px"></div>
+<div id="resetbox" style="margin-top:14px"></div>
+<details>
+<summary>ルール</summary>
+<ul>
+<li>答えは「問題番号」で入力します。0問目やマイナス問目も存在するので、負の数も答えになります（例：1問目で「3問前」は -2）。符号は解答欄左の＋/−ボタンで切り替えます。</li>
+<li>間違えると、その問題から（新しい問題で）やり直せます。それ以前の問題と正解は保持されます。</li>
+<li>10問ごとに「特殊カード」が1枚増えます（問題数には数えません）。以降ずっと全問に適用され、答えの足し引き・数字の置き換え・問題文の数字による固定回答などがあります。複数あれば獲得順に適用します。カードは獲得時に一度だけ表示され、あとはログでしか確認できません（暗記してください）。</li>
+<li>「n問目のm問次は／前は、何問目？」は n±m（負の数も可）。</li>
+<li>ときどき問題の末尾に「ただし今はm問目」が付きます。その場合は今＝m として計算します（m は 1〜5）。過去の正解を参照する問題では、実際に出題済みの問題だけが対象です。</li>
+<li>n は各所で 1〜5 からランダムに決まります。</li>
+<li>答えが存在しない（n問目が未定、該当する過去の問題がない、など）場合の正解は「今、何問目か」です。</li>
+<li>「n問目は何問先？」は n−今、「n問目は何問前？」は 今−n です（負の数も可）。</li>
+<li>「n問目の答えは何問目？」は、n問目がすでに過ぎている（今より前）ときだけ、その正解をそのまま答えます。今以降の問題は未定なので答えなし。</li>
+<li>「n問目が答えなのは何問目？」は、すでに過ぎた問題のうち、正解が n になるもの。複数あればどれを答えても正解です。なければ答えなし。</li>
+<li>「n問前の答えは何問目？」は、n問前の問題の正解。その問題が存在しない（0問目以前）なら答えなし。</li>
+<li>「nが答えなのは何問目？」は、過去に正解が n だった問題の番号（複数あればどれでも可）。</li>
+</ul>
+</details>
+</main>
+<script>
+const r=()=>1+Math.floor(Math.random()*5);
+let qs=[],ans=[],ACC=[],FB=[],TR=[],CARDS=[],CHEAT=new Set(),rs=0,ATT=[],i=0,neg=false,show=false,answered=false,miss=0,logS=0;
+const mk=k=>({k,t:Math.floor(Math.random()*13),a:r(),b:r(),d:Math.random()<.5,m:Math.random()<.2?r():0});
+const text=q=>{const{t,a,b}=q;return["今、何問目？",`${a}問次、何問目？`,`${a}問前、何問目？`,`${a}問次の${b}問前、何問目？`,`${a}問目は何問先？`,`${a}問目は何問前？`,`${a}問目の答えは何問目？`,`${a}問目が答えなのは何問目？`,`${a}問前の答えは何問目？`,`${a}が答えなのは何問目？`,`${a}問目の${b}問${q.d?"次":"前"}は、何問目？`,`${a}問目は何問目？`,`${a}問次の${b}問前。今、何問目？`][t]+(q.m?`ただし今は${q.m}問目`:"")};
+function past(q){return ACC.slice(0,Math.min(q.m||q.k,q.k)-1).map((v,j)=>j+1).filter(j=>ACC[j-1].includes(q.a))}
+function accOf(q){const{t,a,b}=q;const k=q.m||q.k;
+ if(t===0)return{a:[k]};
+ if(t===1)return{a:[k+a]};
+ if(t===2)return{a:[k-a]};
+ if(t===3)return{a:[k+a-b]};
+ if(t===4)return{a:[a-k]};
+ if(t===5)return{a:[k-a]};
+ if(t===10)return{a:[q.d?a+b:a-b]};
+ if(t===11)return{a:[a]};
+ if(t===12)return{a:[k]};
+ if(t===6)return a<k&&a<q.k?{a:ACC[a-1]}:{a:[k],fb:1};
+ if(t===8){const j=k-a;return j>=1&&j<q.k?{a:ACC[j-1]}:{a:[k],fb:1}}
+ const f=past(q);return f.length?{a:f}:{a:[k],fb:1}}
+function explain(q){return (q.m?`[仮定: 今=${q.m}] `:"")+explain0(q)}
+function explain0(q){const{t,a,b}=q;const k=q.m||q.k;
+ if(t===0)return `今=${k}`;
+ if(t===1)return `${k}+${a}=${k+a}`;
+ if(t===2)return `${k}-${a}=${k-a}`;
+ if(t===3)return `${k}+${a}-${b}=${k+a-b}`;
+ if(t===4)return `${a}-${k}=${a-k}`;
+ if(t===5)return `${k}-${a}=${k-a}`;
+ if(t===10)return `${a}${q.d?"+":"-"}${b}=${q.d?a+b:a-b}`;
+ if(t===11)return `${a}問目は${a}問目`;
+ if(t===12)return `前半は無関係。今=${k}`;
+ if(t===6)return a<k&&a<q.k?`第${a}問の正解=${ACC[a-1].join("/")}`:`${a}問目は未定(今=${k})→今(${k})`;
+ if(t===8){const j=k-a;return j>=1&&j<q.k?`${a}問前=第${j}問の正解=${ACC[j-1].join("/")}`:`${a}問前=第${j}問は出題なし→今(${k})`}
+ const f=past(q);return f.length?`過去で正解に${a}を含む問題: 第${f.join(",")}問 → どれでも可`:`過去に正解=${a}の問題なし→今(${k})`}
+const rdig=(v,c)=>{const r=Number(String(Math.abs(v)).split("").map(ch=>ch===String(c.d)?String(c.e):ch).join(""))*(v<0?-1:1);return r===0?0:r};
+function cardText(c){
+ if(c.t==="add")return c.n>0?`答えに常に${c.n}を足して答えよ`:`答えから常に${-c.n}を引いて答えよ`;
+ if(c.t==="repl"){const x=c.d===2?1:2;return `答えに${c.d}が含まれる場合、${c.e}に変えて答えよ（例：${c.d}→${c.e}の場合、${c.d}${x}→${c.e}${x}）`}
+ if(c.t==="qn"){const cond=c.mode==="mul"?`今の問題番号が${c.x}の倍数なら`:`今の問題番号に${c.x}が含まれるなら`;const eff=c.eff==="set"?`${c.m}と答えよ`:(c.n>0?`答えに${c.n}を足して答えよ`:`答えから${-c.n}を引いて答えよ`);return `${cond}、${eff}`}
+ return `問題文に${c.d}が含まれる場合、${c.e}と答えよ`}
+function mkCard(after){const t=["add","repl","qrepl","qn"][Math.floor(Math.random()*4)];
+ if(t==="add")return{after,t,n:r()*(Math.random()<.5?1:-1)};
+ if(t==="qn")return{after,t,mode:Math.random()<.5?"mul":"has",x:4+Math.floor(Math.random()*4),eff:Math.random()<.5?"add":"set",n:r()*(Math.random()<.5?1:-1),m:1+Math.floor(Math.random()*9)};
+ const d=t==="repl"?1+Math.floor(Math.random()*9):r();let e;do{e=Math.floor(Math.random()*10)}while(e===d);
+ return{after,t,d,e}}
+function applyOne(v,c,q){if(c.t==="add")return v+c.n;if(c.t==="repl")return rdig(v,c);if(c.t==="qn"){const hit=c.mode==="mul"?q.k%c.x===0:String(q.k).includes(String(c.x));return hit?(c.eff==="set"?c.m:v+c.n):v}return text(q).includes(String(c.d))?c.e:v}
+function applyCards(q,list){const out=[];list.forEach(v=>{let x=v;CARDS.forEach(c=>{x=applyOne(x,c,q)});if(!out.includes(x))out.push(x)});return out}
+function traceOf(q,v){if(!CARDS.length)return"";let x=v,s=String(v);CARDS.forEach(c=>{x=applyOne(x,c,q);s+=` → ${x}`});return ` ／カード適用: ${s}`}
+function push(){const q=mk(qs.length+1);qs.push(q);const x=accOf(q);const fin=applyCards(q,x.a);ACC.push(fin);FB.push(!!x.fb);ans.push(fin[0]);TR.push(traceOf(q,x.a[0]))}
+function go(){i++;push();render();renderLog()}
+function next(){const q=qs[i];if(q.k%10===0){const c=mkCard(q.k);CARDS.push(c);showCard(c)}else go()}
+function showCard(c){document.getElementById("card").innerHTML=`<div class="bar"><span>特殊カード獲得</span></div><div class="q" style="flex-direction:column;font-size:20px;gap:8px"><span style="font-size:34px">🃏</span><span>${cardText(c)}</span></div><div style="text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">問題数には数えません。以降ずっと適用されます。この後は画面に出ません（ログでのみ確認できます）。</div><div class="row"><button style="flex:1" onclick="go()">続ける</button></div>`}
+function cardsHtml(){return CARDS.length?`<div class="cards">${CARDS.map(c=>`<div>🃏 ${cardText(c)}</div>`).join("")}</div>`:""}
+function renderReset(){const el=document.getElementById("resetbox");el.innerHTML=rs?`<div style="font-size:14px;margin-bottom:8px">最初からやり直しますか？（カードも全部リセットされます）</div><div class="row"><button onclick="start()">はい</button><button class="ghost" onclick="rs=0;renderReset()">やめる</button></div>`:`<button class="ghost" onclick="rs=1;renderReset()">最初からやり直す</button>`}
+function start(){qs=[];ans=[];ACC=[];FB=[];TR=[];CARDS=[];CHEAT=new Set();rs=0;ATT=[];i=0;miss=0;push();render();renderLog();renderReset()}
+function retry(){CHEAT.delete(i+1);qs.length=i;ans.length=i;ACC.length=i;FB.length=i;TR.length=i;push();render();renderLog()}
+function render(){
+ const c=document.getElementById("card");answered=false;neg=false;
+ c.innerHTML=`<div class="bar"><span id="bl">${show?`第${i+1}問`:"？問目"}　ミス ${miss}回${CHEAT.has(qs[i].k)?"　答え表示済":""}</span><button class="ghost" onclick="show=!show;render()">番号：${show?"ON":"OFF"}</button></div>
+ <div class="q">${text(qs[i])}</div>
+ <div class="row"><button id="sg" class="ghost" style="font-size:22px;padding:6px 16px" onclick="neg=!neg;this.textContent=neg?'−':'＋'">＋</button><input id="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="問題番号"><button id="go" onclick="check()">回答</button></div><div id="res"></div>`;
+ const inp=document.getElementById("inp");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+function check(){
+ const inp=document.getElementById("inp"),raw=inp.value.normalize("NFKC").replace(/[^0-9]/g,"");if(raw===""||answered)return;const v=(neg?"-":"")+raw;
+ answered=true;const q=qs[i],good=ACC[i].includes(Number(v));
+ ATT.push({k:q.k,text:text(q),user:Number(v),ans:ACC[i].join("/"),good,tr:TR[i],ch:CHEAT.has(q.k)});
+ if(!good)miss++;
+ inp.disabled=true;document.getElementById("sg").disabled=true;document.getElementById("go").style.display="none";
+ const note=(FB[i]?"（答えなし → 今の番号）":"")+TR[i];
+ document.getElementById("res").innerHTML=`<div class="res ${good?"ok":"ng"}">${good?"正解":"不正解"}${good?"":`<small>正解は ${ACC[i].length>1?ACC[i].join(" / ")+" のどれでも":ans[i]}${note}／今は第${q.k}問</small>`}</div>
+ <div class="row" style="margin-top:14px">${good?`<button style="flex:1" onclick="next()">次へ</button>`:`<button style="flex:1" onclick="retry()">第${q.k}問からやり直す</button><button class="ghost" onclick="start()">最初から</button>`}</div>`;
+ if(logS===2)renderLog()}
+function logText(){let s="※ログを開いたラウンドは「答え表示済」として記録されます\n答え表示済ラウンド: "+([...CHEAT].sort((x,y)=>x-y).join(", ")||"なし")+"\n\n■特殊カード記録（適用中・獲得順）\n";CARDS.forEach(c=>{s+=`${c.after}問目の後: ${cardText(c)}\n`});if(!CARDS.length)s+="(まだなし)\n";s+="\n■ここまでに出た問題と正解（未出題の問題は未確定）\n";
+ qs.forEach((q,x)=>{s+=`第${q.k}問 ${text(q)} → ${ACC[x].join("/")}  (${explain(q)})${TR[x]}${CHEAT.has(q.k)?"  ⚠答え表示済":""}\n`});
+ s+="\n■回答履歴（試行順）\n";ATT.forEach(l=>{s+=`第${l.k}問 ${l.text} 回答=${l.user} 正解=${l.ans} ${l.good?"○":"×"}${l.tr}${l.ch?"  ⚠答え表示済":""}\n`});
+ if(!ATT.length)s+="(まだなし)\n";return s}
+function renderLog(){const el=document.getElementById("logbox");
+ if(logS===0)el.innerHTML=`<button class="ghost" onclick="logS=1;renderLog()">ログ</button>`;
+ else if(logS===1)el.innerHTML=`<div style="font-size:14px;margin-bottom:8px">ログを見ますか？（現在の問題の正解が表示され、このラウンドは「答え表示済」として記録されます）</div><div class="row"><button onclick="logS=2;renderLog()">見る</button><button class="ghost" onclick="logS=0;renderLog()">やめる</button></div>`;
+ else{CHEAT.add(qs[i].k);const e=document.getElementById("bl");if(e&&!e.textContent.includes("答え表示済"))e.textContent+="　答え表示済";el.innerHTML=`<textarea readonly style="width:100%;height:240px;font:12px/1.5 ui-monospace,monospace;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:10px"></textarea><div class="row" style="margin-top:8px"><button class="ghost" onclick="logS=0;renderLog()">閉じる</button></div>`;el.querySelector("textarea").value=logText()}}
+start();
+</script>
+</body>
+</html>
